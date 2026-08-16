@@ -1,0 +1,37 @@
+{
+  "//_说明": "Gemini OpenAI 兼容站点配置模板 — 复制此文件为 gemini-config.json 后填写",
+
+  "当前站点": "default",
+
+  "站点列表": {
+    "default": {
+      "名称": "默认站点",
+      "备注": "在此处填写你的站点信息",
+      "apiKey": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "baseUrl": "https://api.example.com",
+      "模型列表": [
+        "gemini-2.0-flash",
+        "gemini-2.5-flash",
+        "gemini-2.5-pro",
+        "gemini-2.0-flash-exp"
+      ],
+      "测试状态": "未测试"
+    },
+
+    "site2": {
+      "名称": "备用站点",
+      "备注": "另一个 OpenAI 兼容站点",
+      "apiKey": "",
+      "baseUrl": "",
+      "模型列表": [],
+      "测试状态": "未配置"
+    }
+  },
+
+  "环境变量映射": {
+    "说明": "如何将配置映射到环境变量（用于 Pi agent 等工具）",
+    "GEMINI_OPENAI_KEY": "站点列表.{当前站点}.apiKey",
+    "GEMINI_OPENAI_BASE_URL": "站点列表.{当前站点}.baseUrl",
+    "GEMINI_OPENAI_MODEL": "站点列表.{当前站点}.模型列表[0]"
+  }
+}

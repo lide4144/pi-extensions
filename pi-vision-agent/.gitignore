@@ -1,0 +1,14 @@
+# 模型文件（大文件不入库）
+models/
+*.gguf
+
+# 环境配置
+docker/.env
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 敏感信息
+*.key
+*.pem

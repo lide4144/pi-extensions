@@ -1,0 +1,58 @@
+# =============================================================================
+# Pi Vision Agent - Docker Compose（AMD ROCm GPU）
+#
+# 用法：
+#   1. 下载模型到 ./models/（见 docs/MODEL_DOWNLOAD.md）
+#   2. cp .env.example .env 并修改
+#   3. docker compose up -d
+#   4. 验证: curl http://127.0.0.1:8080/health
+# =============================================================================
+name: pi-vision-agent
+
+services:
+  vision:
+    # AMD GPU 用 ROCm 镜像；NVIDIA 用户改 server-cuda，纯 CPU 改 server-cpu
+    image: ghcr.io/ggml-org/llama.cpp:server-rocm
+    # 也可用本项目自建镜像：build: ./docker
+    container_name: pi-vision
+    ports:
+      - "${VISION_PORT:-8080}:8080"
+    volumes:
+      - ./models:/models:ro
+    environment:
+      - LLAMA_MODEL=${LLAMA_MODEL:-/models/Qwen3VL-8B-Instruct-Q4_K_M.gguf}
+      - LLAMA_MMPROJ=${LLAMA_MMPROJ:-/models/mmproj-Qwen3VL-8B-Instruct-F16.gguf}
+      - LLAMA_PORT=8080
+      - LLAMA_NGL=${LLAMA_NGL:-99}
+      - LLAMA_CONTEXT=${LLAMA_CONTEXT:-8192}
+      # 强制 ROCm 运行时
+      - HCC_AMDGPU_TARGET=${HCC_AMDGPU_TARGET:-}
+      - HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-}
+    # ---- AMD ROCm GPU 直通 ----
+    devices:
+      - /dev/kfd:/dev/kfd
+      - /dev/dri:/dev/dri
+    group_add:
+      - video
+      - render
+    ipc: host
+    restart: unless-stopped
+    # 健康检查
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+# ---- NVIDIA 用户替代配置 ----
+# vision:
+#   image: ghcr.io/ggml-org/llama.cpp:server-cuda
+#   deploy:
+#     resources:
+#       reservations:
+#         devices:
+#           - driver: nvidia
+#             count: all
+#             capabilities: [gpu]
+#   # 其余配置相同

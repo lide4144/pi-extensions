@@ -1,0 +1,45 @@
+{
+  "name": "pi-gemini-search",
+  "version": "0.1.0",
+  "description": "Web search & research tools for the Pi coding agent, backed by the Gemini API with Google Search grounding — keeps raw page noise out of your context.",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-coding-agent",
+    "pi-extension",
+    "gemini",
+    "web-search",
+    "search",
+    "research",
+    "grounding",
+    "google-search"
+  ],
+  "author": {
+    "name": "Nils Klüwer"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/nilskluewer/pi-gemini-search",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nilskluewer/pi-gemini-search.git"
+  },
+  "files": [
+    "extensions",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/gemini-search.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.49",
+    "typebox": "npm:@sinclair/typebox@^0.34.49",
+    "typescript": "^6.0.3"
+  }
+}

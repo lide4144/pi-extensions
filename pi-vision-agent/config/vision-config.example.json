@@ -1,0 +1,16 @@
+# ===== Pi Vision Agent - 配置示例 =====
+# 复制为 ~/.pi/vision-config.json 使用
+# 所有字段都是可选的；未配置时使用代码默认值（本地 Docker 服务）
+
+{
+  "baseUrl": "http://127.0.0.1:8080/v1",
+  "apiKey": "",
+  "model": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+
+  "_说明": {
+    "baseUrl": "OpenAI 兼容端点（本地 Docker、或任意云端 API）",
+    "apiKey": "留空 = 本地无鉴权服务；云端 API 时填写",
+    "model": "模型名，需与端点返回一致",
+    "provider": "可选：指定 pi auth.json 中的 provider 名，自动读取其 key（避免明文）"
+  }
+}
